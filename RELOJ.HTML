@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Mundial - Estilo Dark</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
+
+        body {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        .clock-container {
+            display: flex;
+            gap: 15px;
+            background-color: transparent;
+        }
+
+        .card {
+            background-color: #12192c; /* Azul oscuro del fondo */
+            width: 320px;
+            padding: 30px 10px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid #12192c;
+        }
+
+        /* Barras superiores de colores */
+        .card.chile { border-top: 6px solid #00d4ff; }
+        .card.utc { border-top: 6px solid #333d55; }
+        .card.iran { border-top: 6px solid #c81d2e; }
+
+        .location {
+            color: #7a869a;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .time {
+            color: #ffffff;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Ajuste para pantallas pequeñas */
+        @media (max-width: 900px) {
+            .clock-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock-container">
+    <div class="card chile">
+        <div class="location">Chile (Santiago)</div>
+        <div id="chile-time" class="time">00:00:00</div>
+    </div>
+
+    <div class="card utc">
+        <div class="location">Tiempo Universal (UTC)</div>
+        <div id="utc-time" class="time">00:00:00</div>
+    </div>
+
+    <div class="card iran">
+        <div class="location">Irán (Teherán)</div>
+        <div id="iran-time" class="time">00:00:00</div>
+    </div>
+</div>
+
+<script>
+    function updateClocks() {
+        const now = new Date();
+        const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+
+        // Chile
+        document.getElementById('chile-time').textContent = 
+            now.toLocaleString('en-GB', { ...options, timeZone: 'America/Santiago' });
+
+        // UTC
+        document.getElementById('utc-time').textContent = 
+            now.toLocaleString('en-GB', { ...options, timeZone: 'UTC' });
+
+        // Irán
+        document.getElementById('iran-time').textContent = 
+            now.toLocaleString('en-GB', { ...options, timeZone: 'Asia/Tehran' });
+    }
+
+    setInterval(updateClocks, 1000);
+    updateClocks();
+</script>
+
+</body>
+</html>
